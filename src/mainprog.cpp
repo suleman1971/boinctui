@@ -57,7 +57,8 @@ MainProg::~MainProg()
 
 void MainProg::smartresize()
 {
-    if (!MainProg::needresize)
+    // Consume this request before resizing so a new SIGWINCH stays pending.
+    if (!MainProg::needresize.exchange(false))
 	return;
     struct winsize size;
     ioctl(fileno(stdout), TIOCGWINSZ, (char *) &size);
@@ -67,7 +68,6 @@ void MainProg::smartresize()
     wstatus->resize(1, getmaxx(stdscr)); //ширина статус строки
     wstatus->move(getmaxy(stdscr)-1,0); //позиция статус строки
     centermodalitems(getmaxy(stdscr),getmaxx(stdscr)); //центрировать модальные формы (если есть)
-    MainProg::needresize = false;
 }
 
 
