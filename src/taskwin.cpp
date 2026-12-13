@@ -52,18 +52,25 @@ bool resultCmpLessByState( Item* res1, Item* res2 ) //для сортировк�
 }
 
 
+// Descending Done % puts uploads (state 4) just before reportable tasks.
+static int resultDoneGroupRank( Item* res )
+{
+    if ( res->findItem("ready_to_report") != NULL )
+        return 0;
+    Item* state = res->findItem("state");
+    if ( (state != NULL)&&(state->getivalue() == 4) )
+        return 1;
+    return 2;
+}
+
+
 bool resultCmpLessByDone( Item* res1, Item* res2 ) //для сортировки задач true если res1 < res2
 {
     Item* fraction_done1 = res1->findItem("fraction_done");
     Item* fraction_done2 = res2->findItem("fraction_done");
-    Item* ready_to_report1 = res1->findItem("ready_to_report");
-    Item* ready_to_report2 = res2->findItem("ready_to_report");
-    //kLogPrintf("resultCmpLessByDone: res1 (%s) %p\n", res1->findItem("name")->getsvalue(), fraction_done1);
-    //kLogPrintf("resultCmpLessByDone: res2 (%s) %p\n", res2->findItem("name")->getsvalue(), fraction_done2);
     if ( (fraction_done1 == NULL)&&(fraction_done2 == NULL) )
     {
-	if ((ready_to_report1 != NULL)&&(ready_to_report2 == NULL)) //завершенные считаем как наименьшие !!!
-	    return true;
+        return (resultDoneGroupRank(res1) < resultDoneGroupRank(res2));
     }
     if ( (fraction_done1 == NULL)&&(fraction_done2 != NULL) )
 	return true; //неактивные меньше активных
