@@ -44,9 +44,11 @@ void TConnect::createconnect(/*const char* shost, const char* sport*/)
     {
 	struct hostent *hostp = gethostbyname(shost); //пытаемся отресолвить
 	if ( hostp == NULL )
+	{
 	    kLogPrintf("host %s lookup failed\n",shost);
-	else
-	    memcpy(&boincaddr.sin_addr, hostp->h_addr, sizeof(boincaddr.sin_addr));
+	    return;
+	}
+	memcpy(&boincaddr.sin_addr, hostp->h_addr, sizeof(boincaddr.sin_addr));
     }
     int	hsock = socket(PF_INET, SOCK_STREAM, IPPROTO_TCP);
     //connection
