@@ -21,12 +21,12 @@
 #include "kclog.h"
 
 
-bool NProgram::needresize;
+static_assert(ATOMIC_BOOL_LOCK_FREE == 2, "SIGWINCH requires a lock-free flag");
+std::atomic<bool> NProgram::needresize(false);
 
 
 NProgram::NProgram() : NGroup(NRect(getmaxy(stdscr), getmaxx(stdscr), 0, 0))
 {
-    NProgram::needresize = false;
     signal(SIGWINCH, NProgram::sig_winch); //обработчик сигнала ресайза терминала
     #ifdef EVENTTHREAD
     pthread_mutex_init(&mutex,NULL);

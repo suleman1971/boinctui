@@ -21,6 +21,7 @@
 #ifdef EVENTTHREAD
 #include <pthread.h>
 #endif
+#include <atomic>
 #include <queue>
 #include "ngroup.h"
 
@@ -31,7 +32,7 @@
 class NProgram : public NGroup
 {
   public:
-    static bool	needresize; 	//true если произошло изменение размеров терминала
+    static std::atomic<bool> needresize; 	//true если произошло изменение размеров терминала
     NProgram();
     #ifdef EVENTTHREAD
     ~NProgram() { stopflag=true; pthread_join(thread, NULL); pthread_mutex_destroy(&mutex); };
