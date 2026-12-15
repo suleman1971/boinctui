@@ -172,6 +172,8 @@ void NForm::eventhandle(NEvent* ev)	//обработчик событий
 		form_driver(frm, REQ_NEXT_FIELD);
 		form_driver(frm, REQ_END_LINE);
 		break;
+	    case '\b':
+	    case '\x7f':
 	    case KEY_BACKSPACE:
 		form_driver(frm, REQ_DEL_PREV);
 		break;
