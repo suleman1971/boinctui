@@ -34,13 +34,14 @@ HelpWin::HelpWin(int rows, int cols) : NGroup(NRect(rows, cols, getmaxy(stdscr)/
     text1 = new NStaticText(NRect(getheight()-2,getwidth()-2,/*rect.begrow+*/1,/*rect.begcol+*/1));
     int attr1 = getcolorpair(COLOR_YELLOW, getbgcolor()) | A_BOLD;
     int attr2 = getcolorpair(COLOR_WHITE, getbgcolor()) | A_BOLD;
-    text1->setstring(attr1,   "\n   Common Controls:\n");
+    text1->setstring(attr1,   "   Common Controls:\n");
     text1->appendstring(attr2,"       \"N\"           - View next BOINC host\n");
     text1->appendstring(attr2,"       \"P\"           - View previous BOINC host\n");
     text1->appendstring(attr2,"       \"C\"           - Edit configuration\n");
     text1->appendstring(attr2,"       \"Q\"           - Quit boinctui\n");
     text1->appendstring(attr2,"       \"F9\"/\"M\"      - Toggle main menu\n");
     text1->appendstring(attr2,"       \"PgUp\"/\"PgDn\" - Scroll Messages Window\n");
+    text1->appendstring(attr2,"       \"Ctrl+L\"      - Redraw screen\n");
     text1->appendstring(attr2,"\n");
     text1->appendstring(attr1,"   Task Controls:\n");
     text1->appendstring(attr2,"       \"Up\"/\"Dn\"     - Select task\n");
