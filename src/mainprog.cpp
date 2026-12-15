@@ -141,6 +141,12 @@ void MainProg::updatestatuslinecontent()
 
 void MainProg::eventhandle(NEvent* ev)	//обработчик событий КОРНЕВОЙ!
 {
+    if (!ev->done && ev->type == NEvent::evKB && ev->keycode == 0x0c) // Ctrl+L
+    {
+        wrefresh(curscr);
+        ev->done = true;
+        return;
+    }
     NProgram::eventhandle(ev);
     if (ev->done) //если событие не обработано обработать здесь
 	return;
