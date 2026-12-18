@@ -38,10 +38,15 @@ Config::Config(const char* filename)
     {
 	//хоум каталог
 	const char* homepath = getenv("HOME");
-	//полный путь
-	fullname = (char*)malloc(strlen(homepath)+strlen(filename)+2);
-	sprintf(fullname,"%s/%s",homepath,filename);
-	kLogPrintf("FULLCFGPATH=%s\n",fullname); fflush(stdout);
+	if (homepath == NULL || homepath[0] == '\0')
+	    fullname = NULL;
+	else
+	{
+	    //полный путь
+	    fullname = (char*)malloc(strlen(homepath)+strlen(filename)+2);
+	    sprintf(fullname,"%s/%s",homepath,filename);
+	    kLogPrintf("FULLCFGPATH=%s\n",fullname); fflush(stdout);
+	}
     }
     //загружаем если файл уже есть или генерируем дефолтный
     load();
