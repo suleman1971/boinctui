@@ -41,7 +41,12 @@ void initcurses()
     curs_set(0);
     keypad(stdscr,true); //разрешаем стрелки и т.п.
     #ifdef ENABLEMOUSE
+    #if defined(NCURSES_MOUSE_VERSION) && NCURSES_MOUSE_VERSION == 1
+    // Mouse API v1 uses REPORT_MOUSE_POSITION for wheel-down in xterm.
+    mousemask(ALL_MOUSE_EVENTS | REPORT_MOUSE_POSITION, NULL);
+    #else
     mousemask(ALL_MOUSE_EVENTS, NULL); // Report all mouse events
+    #endif
     #endif
     timeout(100); //ожидание для getch() 100 милисекунд
     use_default_colors();
